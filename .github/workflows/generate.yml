@@ -75,28 +75,30 @@ jobs:
 
       - name: Add Random 12s Fast Bass Beat (1 of 15 Tracks)
         run: |
+          set -e
           mkdir -p /tmp/beats
           TRACK_ID=$(( (RANDOM % 15) + 1 ))
 
           case $TRACK_ID in
-            1)  PULSE=3.5; SUB=55;  MID=110 ;;
-            2)  PULSE=4.0; SUB=58;  MID=116 ;;
-            3)  PULSE=4.2; SUB=60;  MID=120 ;;
-            4)  PULSE=4.5; SUB=52;  MID=104 ;;
-            5)  PULSE=4.8; SUB=62;  MID=124 ;;
-            6)  PULSE=5.0; SUB=56;  MID=112 ;;
-            7)  PULSE=5.2; SUB=65;  MID=130 ;;
-            8)  PULSE=5.5; SUB=54;  MID=108 ;;
-            9)  PULSE=5.8; SUB=64;  MID=128 ;;
-            10) PULSE=6.0; SUB=50;  MID=100 ;;
-            11) PULSE=6.2; SUB=66;  MID=132 ;;
-            12) PULSE=6.5; SUB=57;  MID=114 ;;
-            13) PULSE=6.8; SUB=68;  MID=136 ;;
-            14) PULSE=7.0; SUB=53;  MID=106 ;;
-            15) PULSE=7.5; SUB=60;  MID=120 ;;
+            1)  PULSE=3; SUB=55; MID=110; HAT=8 ;;
+            2)  PULSE=4; SUB=58; MID=116; HAT=8 ;;
+            3)  PULSE=4; SUB=60; MID=120; HAT=10 ;;
+            4)  PULSE=5; SUB=52; MID=104; HAT=10 ;;
+            5)  PULSE=5; SUB=62; MID=124; HAT=12 ;;
+            6)  PULSE=5; SUB=56; MID=112; HAT=12 ;;
+            7)  PULSE=5; SUB=65; MID=130; HAT=12 ;;
+            8)  PULSE=6; SUB=54; MID=108; HAT=12 ;;
+            9)  PULSE=6; SUB=64; MID=128; HAT=14 ;;
+            10) PULSE=6; SUB=50; MID=100; HAT=14 ;;
+            11) PULSE=6; SUB=66; MID=132; HAT=14 ;;
+            12) PULSE=7; SUB=57; MID=114; HAT=14 ;;
+            13) PULSE=7; SUB=68; MID=136; HAT=16 ;;
+            14) PULSE=7; SUB=53; MID=106; HAT=16 ;;
+            15) PULSE=8; SUB=60; MID=120; HAT=16 ;;
           esac
 
-          echo "Selected Bass Track #$TRACK_ID (Pulse: ${PULSE}Hz, Sub: ${SUB}Hz)"
+          BEAT_FILE="/tmp/beats/beat_${TRACK_ID}.wav"
+          echo "Generating Bass Track #$TRACK_ID -> $BEAT_FILE"
 
           ffmpeg -y \
             -f lavfi -i "sine=frequency=${SUB}:sample_rate=44100:duration=12" \
@@ -104,33 +106,38 @@ jobs:
             -f lavfi -i "anoisesrc=color=pink:sample_rate=44100:duration=12" \
             -filter_complex "
               [0:a]volume=0.85,tremolo=f=${PULSE}:d=0.9,lowpass=f=140[sub];
-              [1:a]volume=0.35,tremolo=f=$((PULSE * 2)):d=0.75,bandpass=f=${MID}:w=40[mid];
-              [2:a]volume=0.14,tremolo=f=$((PULSE * 2)):d=0.85,highpass=f=1800[hat];
-              [sub][mid][hat]amix=inputs=3:normalize=0,compand=0.02|0.05:-20/-12|-10/-6|-3/-2:6:0:0.05,volume=1.6[beat]
+              [1:a]volume=0.35,tremolo=f=${HAT}:d=0.75,bandpass=f=${MID}:w=40[mid];
+              [2:a]volume=0.14,tremolo=f=${HAT}:d=0.85,highpass=f=1800[hat];
+              [sub][mid][hat]amix=inputs=3:normalize=0,volume=1.6[beat]
             " \
-            -map "[beat]" -c:a pcm_s16le /tmp/beats/beat_${TRACK_ID}.wav
+            -map "[beat]" -c:a pcm_s16le "$BEAT_FILE"
+
+          if [ ! -f "$BEAT_FILE" ]; then
+            echo "ERROR: Beat file $BEAT_FILE nahi bani!"
+            exit 1
+          fi
 
           SRC_MP4=$(find . -maxdepth 2 -name "*.mp4" ! -name "reel_audio_final.mp4" | head -n 1)
 
           if [ -z "$SRC_MP4" ]; then
-            echo "Koi .mp4 file nahi mili!"
+            echo "ERROR: Koi .mp4 file nahi mili!"
             exit 1
           fi
 
-          HAS_AUDIO=$(ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$SRC_MP4" | head -n 1)
+          HAS_AUDIO=$(ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$SRC_MP4" | head -n 1 || true)
 
           if [ "$HAS_AUDIO" = "audio" ]; then
-            ffmpeg -y -i "$SRC_MP4" -i "/tmp/beats/beat_${TRACK_ID}.wav" \
+            ffmpeg -y -i "$SRC_MP4" -i "$BEAT_FILE" \
               -filter_complex "[0:a]volume=0.25[orig];[1:a]volume=1.1[beat];[orig][beat]amix=inputs=2:duration=shortest[aout]" \
               -map 0:v -map "[aout]" -t 12 -c:v copy -c:a aac -b:a 192k /tmp/reel_audio_final.mp4
           else
-            ffmpeg -y -i "$SRC_MP4" -i "/tmp/beats/beat_${TRACK_ID}.wav" \
+            ffmpeg -y -i "$SRC_MP4" -i "$BEAT_FILE" \
               -map 0:v -map 1:a -t 12 -c:v copy -c:a aac -b:a 192k /tmp/reel_audio_final.mp4
           fi
 
           rm -f "$SRC_MP4"
           mv /tmp/reel_audio_final.mp4 "$SRC_MP4"
-          echo "12s Audio mixed into $SRC_MP4 with track #$TRACK_ID"
+          echo "SUCCESS: 12s Audio mixed into $SRC_MP4 with track #$TRACK_ID"
 
       - name: Save Generated Video
         uses: actions/upload-artifact@v4
