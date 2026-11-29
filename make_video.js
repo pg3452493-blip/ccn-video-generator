@@ -35,6 +35,57 @@ try {
     console.error("❌ Error reading logo:", err);
 }
 
+// 🎵 MULTI-SONG ROTATION ENGINE (HAR REEL MEIN ALAG SONG)
+function getRotatingSong() {
+    const allowedExts = ['.mp3', '.wav', '.m4a', '.aac', '.ogg'];
+    const searchDirs = [
+        path.join(__dirname, 'songs'),
+        path.join(__dirname, 'audio'),
+        path.join(__dirname, 'music'),
+        __dirname
+    ];
+
+    let allSongs = [];
+
+    for (const dir of searchDirs) {
+        if (!fs.existsSync(dir)) continue;
+        const files = fs.readdirSync(dir)
+            .filter(f => {
+                const ext = path.extname(f).toLowerCase();
+                const lower = f.toLowerCase();
+                return allowedExts.includes(ext) && !lower.includes('placeholder');
+            })
+            .sort()
+            .map(f => path.join(dir, f));
+
+        if (files.length > 0) {
+            allSongs = files;
+            break;
+        }
+    }
+
+    if (allSongs.length === 0) {
+        console.warn("⚠️ WARNING: Koi song file nahi mili! 'songs/' folder mein .mp3 files daal do.");
+        return null;
+    }
+
+    const useRandom = (process.env.RANDOM_SONG || '').toLowerCase() === 'true';
+    let selectedIndex = 0;
+
+    if (useRandom) {
+        selectedIndex = Math.floor(Math.random() * allSongs.length);
+    } else {
+        const runSeed = Number(process.env.GITHUB_RUN_NUMBER) || Math.floor(Date.now() / 1000);
+        selectedIndex = runSeed % allSongs.length;
+    }
+
+    const chosenSong = allSongs[selectedIndex];
+    console.log(`🎶 SONG ROTATION [${selectedIndex + 1}/${allSongs.length}]: '${path.basename(chosenSong)}' select hua!`);
+    return chosenSong;
+}
+
+const chosenSongPath = getRotatingSong();
+
 // 🚀 TERA FINAL HTML ENGINE (DYNAMIC DATA + 12s TIMELINE) 🚀
 const myHtml = `
 <!DOCTYPE html>
@@ -255,24 +306,38 @@ async function startRendering() {
     }
 
     await browser.close();
-    console.log("✅ Saare 360 frames sync mein capture ho gaye! Ab FFmpeg MP4 bana raha hai...");
+    console.log("✅ Saare 360 frames capture ho gaye! Ab FFmpeg video + song merge kar raha hai...");
 
     const fileName = `ccn_logic_final_${Date.now()}.mp4`;
+    const ffmpegCommand = ffmpeg().input(path.join(frameDir, 'frame_%04d.jpg')).inputFPS(fps);
 
-    ffmpeg()
-        .input(path.join(frameDir, 'frame_%04d.jpg'))
-        .inputFPS(fps)
-        .outputOptions([
-            '-c:v libx264',
-            '-preset medium',
-            '-crf 18',
-            '-pix_fmt yuv420p',
-            '-r 30',
-            '-t 12'
-        ])
+    const outputOpts = [
+        '-c:v libx264',
+        '-preset medium',
+        '-crf 18',
+        '-pix_fmt yuv420p',
+        '-r 30',
+        '-t 12'
+    ];
+
+    if (chosenSongPath) {
+        ffmpegCommand
+            .input(chosenSongPath)
+            .outputOptions([
+                ...outputOpts,
+                '-c:a aac',
+                '-b:a 192k',
+                '-af afade=t=out:st=10.5:d=1.5',
+                '-shortest'
+            ]);
+    } else {
+        ffmpegCommand.outputOptions(outputOpts);
+    }
+
+    ffmpegCommand
         .save(fileName)
         .on('end', () => {
-            console.log(`🎉 SUCCESS! Video ban gayi: ${fileName}`);
+            console.log(`🎉 SUCCESS! Video + Song ready ho gayi: ${fileName}`);
             fs.rmSync(frameDir, { recursive: true, force: true });
             process.exit(0);
         })
