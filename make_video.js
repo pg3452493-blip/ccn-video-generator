@@ -35,7 +35,7 @@ try {
     console.error("❌ Error reading logo:", err);
 }
 
-// 🎵 MULTI-SONG ROTATION ENGINE (HAR REEL MEIN ALAG SONG)
+// 🎵 SIRF TUMHARE UPLOADED SONGS (01.mp3 - 16.mp3) KA ROTATION
 function getRotatingSong() {
     const allowedExts = ['.mp3', '.wav', '.m4a', '.aac', '.ogg'];
     const searchDirs = [
@@ -52,8 +52,7 @@ function getRotatingSong() {
         const files = fs.readdirSync(dir)
             .filter(f => {
                 const ext = path.extname(f).toLowerCase();
-                const lower = f.toLowerCase();
-                return allowedExts.includes(ext) && !lower.includes('placeholder');
+                return allowedExts.includes(ext);
             })
             .sort()
             .map(f => path.join(dir, f));
@@ -65,7 +64,7 @@ function getRotatingSong() {
     }
 
     if (allSongs.length === 0) {
-        console.warn("⚠️ WARNING: Koi song file nahi mili! 'songs/' folder mein .mp3 files daal do.");
+        console.warn("⚠️ WARNING: Koi song file nahi mili! Video bina audio ke banegi.");
         return null;
     }
 
