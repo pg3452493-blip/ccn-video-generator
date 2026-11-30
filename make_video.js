@@ -18,6 +18,78 @@ const sheetData = {
 
 console.log("📊 LOADED SHEET DATA:", JSON.stringify(sheetData, null, 2));
 
+// 🔥 VIRAL TITLE & HASHTAG GENERATOR
+function getShortCode(team) {
+    const t = (team || '').toUpperCase().trim();
+    const map = {
+        'INDIA': 'IND',
+        'AUSTRALIA': 'AUS',
+        'SOUTH AFRICA': 'SA',
+        'BANGLADESH': 'BAN',
+        'PAKISTAN': 'PAK',
+        'NEW ZEALAND': 'NZ',
+        'ENGLAND': 'ENG',
+        'SRI LANKA': 'SL',
+        'WEST INDIES': 'WI',
+        'AFGHANISTAN': 'AFG',
+        'IRELAND': 'IRE',
+        'ZIMBABWE': 'ZIM'
+    };
+    if (map[t]) return map[t];
+    return t.replace(/[^A-Z0-9]/g, '').slice(0, 3) || 'TEAM';
+}
+
+function cleanHashtag(str) {
+    return '#' + (str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function generateViralMetadata(data) {
+    const player = (data.playerName || 'Player').trim();
+    const t1 = (data.team1 || 'Team 1').trim();
+    const t2 = (data.team2 || 'Team 2').trim();
+    const s1 = getShortCode(t1);
+    const s2 = getShortCode(t2);
+    const nextRun = (data.nextScore || '').trim();
+    const patternSeq = [data.score4, data.score3, data.score2, data.score1].filter(Boolean).join(' -> ');
+
+    const runSeed = Number(process.env.GITHUB_RUN_NUMBER) || Math.floor(Date.now() / 1000);
+
+    // YouTube Shorts ka title ~100 chars ke andar crisp & high-CTR hona chahiye
+    const titleTemplates = [
+        `${player} Next Score Pattern! ${s1} vs ${s2} | CCN Logic`,
+        `${s1} vs ${s2}: ${player} Ka Agla Score Kya Hoga?`,
+        `${player} Score Pattern Revealed! ${t1} vs ${t2}`,
+        `Kya ${player} ${nextRun} Marega? ${s1} vs ${s2} Pattern`
+    ];
+
+    const rawTitle = titleTemplates[runSeed % titleTemplates.length];
+    const title = rawTitle.length > 98 ? rawTitle.slice(0, 95).trim() + '...' : rawTitle;
+
+    const tagsArray = [
+        '#shorts',
+        '#cricket',
+        '#cricketshorts',
+        cleanHashtag(`${t1}vs${t2}`),
+        '#ccnlogic'
+    ].filter((v, i, arr) => v.length > 1 && arr.indexOf(v) === i);
+
+    const hashtags = tagsArray.join(' ');
+
+    const description = [
+        `${player} (${t1} vs ${t2}) score pattern & projection breakdown.`,
+        patternSeq ? `Recent Pattern: ${patternSeq}` : '',
+        nextRun ? `Projection Focus: ${nextRun}` : '',
+        '',
+        hashtags
+    ].filter(Boolean).join('\n');
+
+    return { title, description, hashtags, tagsArray };
+}
+
+const viralMeta = generateViralMetadata(sheetData);
+console.log("🔥 GENERATED VIRAL TITLE:", viralMeta.title);
+console.log("🏷️ GENERATED HASHTAGS:", viralMeta.hashtags);
+
 // 🏳️ AUTOMATIC TEAM FLAG STYLE HELPER
 function getTeamFlagStyle(teamName) {
     const t = (teamName || '').toUpperCase().trim();
@@ -59,7 +131,6 @@ function getTeamFlagStyle(teamName) {
         return 'background: linear-gradient(to bottom, #009739 14%, #FFD200 14%, #FFD200 28%, #EF3340 28%, #EF3340 72%, #FFD200 72%, #FFD200 86%, #009739 86%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
     }
 
-    // Fallback default flag style
     return 'background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
 }
 
