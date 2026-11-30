@@ -54,7 +54,6 @@ function generateViralMetadata(data) {
 
     const runSeed = Number(process.env.GITHUB_RUN_NUMBER) || Math.floor(Date.now() / 1000);
 
-    // YouTube Shorts ka title ~100 chars ke andar crisp & high-CTR hona chahiye
     const titleTemplates = [
         `${player} Next Score Pattern! ${s1} vs ${s2} | CCN Logic`,
         `${s1} vs ${s2}: ${player} Ka Agla Score Kya Hoga?`,
@@ -241,7 +240,28 @@ const myHtml = `
         .s1-text { position: absolute; top: 250px; font-size: 80px; color: #fff; writing-mode: vertical-rl; text-shadow: 2px 2px 0px #000, 0 0 20px red; letter-spacing: 14px; text-transform: uppercase; z-index: 3; }
         .s1-text.left { left: 40px; animation: s1LeftText 12s linear forwards; }
         .s1-text.right { right: 40px; animation: s1RightText 12s linear forwards; }
-        .question-box { position: absolute; top: 1100px; left: 50%; transform: translateX(-50%); color: white; font-size: 110px; text-shadow: 0 0 15px black; white-space: nowrap; animation: s1QuestionBox 12s linear forwards; z-index: 4; }
+        .question-box {
+            position: absolute;
+            top: 980px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.82);
+            border: 3px solid #FFD700;
+            border-radius: 22px;
+            padding: 18px 42px;
+            color: #FFFFFF;
+            font-size: 76px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.95);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+            white-space: nowrap;
+            animation: s1QuestionBox 12s linear forwards;
+            z-index: 4;
+        }
+        .question-box .highlight-word {
+            color: #FFD700;
+        }
         
         .scene-2 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; opacity: 0; animation: scene2Visibility 12s linear forwards; }
         .s2-bg { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; background: #002200; }
@@ -275,7 +295,7 @@ const myHtml = `
         @keyframes s1ImageAnim { 0% { transform: scale(1.15); opacity: 0; } 10% { transform: scale(1); opacity: 1; } 41.6% { transform: scale(1.08); opacity: 1; } 42%, 100% { opacity: 0; transform: scale(1.08); } }
         @keyframes s1LeftText { 0% { transform: translateX(-200px); opacity: 0; } 8% { transform: translateX(20px); opacity: 1; } 12%, 41.6% { transform: translateX(0); opacity: 1; } 42%, 100% { opacity: 0; } }
         @keyframes s1RightText { 0% { transform: translateX(200px); opacity: 0; } 8% { transform: translateX(-20px); opacity: 1; } 12%, 41.6% { transform: translateX(0); opacity: 1; } 42%, 100% { opacity: 0; } }
-        @keyframes s1QuestionBox { 0% { transform: translateX(-50%) scale(0); opacity: 0; } 10% { transform: translateX(-50%) scale(1.1); opacity: 1; } 12%, 41.6% { transform: translateX(-50%) scale(1); opacity: 1; } 42%, 100% { opacity: 0; transform: translateX(-50%) scale(1); } }
+        @keyframes s1QuestionBox { 0% { transform: translateX(-50%) scale(0.3); opacity: 0; } 10% { transform: translateX(-50%) scale(1.08); opacity: 1; } 12%, 41.6% { transform: translateX(-50%) scale(1); opacity: 1; } 42%, 100% { opacity: 0; transform: translateX(-50%) scale(1); } }
 
         @keyframes s2LeftText { 0%, 41.6% { transform: translateX(-150px); opacity: 0; } 45%, 100% { transform: translateX(0); opacity: 1; } }
         @keyframes s2RightText { 0%, 41.6% { transform: translateX(150px); opacity: 0; } 45%, 100% { transform: translateX(0); opacity: 1; } }
@@ -325,7 +345,7 @@ const myHtml = `
             </div>
             <div class="s1-text left" id="p-name1">${sheetData.playerName}</div>
             <div class="s1-text right" id="p-name2">${sheetData.playerName}</div>
-            <div class="question-box">Agla score kya hoga?</div>
+            <div class="question-box">Agla score <span class="highlight-word">kya hoga?</span></div>
         </div>
 
         <div class="scene-2">
