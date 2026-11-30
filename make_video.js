@@ -386,7 +386,7 @@ async function startRendering() {
     const browser = await puppeteer.launch({
         executablePath: puppeteer.executablePath(),
         headless: true,
-        defaultViewport: { width: 1080, height: 1920 },
+        defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: 1 },
         args: [
             '--no-sandbox',
             '--disable-setuid-sandbox',
@@ -438,7 +438,7 @@ async function startRendering() {
         }, currentTimeSec);
 
         const framePath = path.join(frameDir, `frame_${String(i).padStart(4, '0')}.jpg`);
-        await page.screenshot({ path: framePath, type: 'jpeg', quality: 92 });
+        await page.screenshot({ path: framePath, type: 'jpeg', quality: 98 });
     }
 
     await browser.close();
@@ -450,7 +450,8 @@ async function startRendering() {
     const outputOpts = [
         '-c:v libx264',
         '-preset medium',
-        '-crf 18',
+        '-crf 17',
+        '-vf unsharp=3:3:0.4:3:3:0.0',
         '-pix_fmt yuv420p',
         '-r 30',
         '-t 12'
