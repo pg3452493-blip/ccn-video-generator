@@ -18,6 +18,54 @@ const sheetData = {
 
 console.log("📊 LOADED SHEET DATA:", JSON.stringify(sheetData, null, 2));
 
+// 🏳️ AUTOMATIC TEAM FLAG STYLE HELPER
+function getTeamFlagStyle(teamName) {
+    const t = (teamName || '').toUpperCase().trim();
+
+    if (t.includes('INDIA') || t === 'IND') {
+        return 'background: linear-gradient(to bottom, #FF9933 0%, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%, #138808 100%); color: #000080; border-color: #fff; text-shadow: 0 0 6px rgba(255,255,255,0.9);';
+    }
+    if (t.includes('AUSTRALIA') || t === 'AUS') {
+        return 'background: linear-gradient(135deg, #00008B 0%, #001f5c 65%, #FFD700 100%); color: #FFD700; border-color: #FFD700; text-shadow: 2px 2px 4px #000;';
+    }
+    if (t.includes('SOUTH AFRICA') || t === 'SA' || t === 'RSA') {
+        return 'background: linear-gradient(to bottom, #E03C31 0%, #E03C31 30%, #007749 30%, #007749 70%, #001489 70%, #001489 100%); color: #FFB81C; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    }
+    if (t.includes('BANGLADESH') || t === 'BAN' || t === 'BD') {
+        return 'background: radial-gradient(circle, #F42A41 34%, #006A4E 36%, #006A4E 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    }
+    if (t.includes('PAKISTAN') || t === 'PAK') {
+        return 'background: linear-gradient(to right, #FFFFFF 0%, #FFFFFF 25%, #01411C 25%, #01411C 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    }
+    if (t.includes('NEW ZEALAND') || t === 'NZ') {
+        return 'background: linear-gradient(135deg, #00247D 0%, #000000 75%, #CC142B 100%); color: #FFFFFF; border-color: #CC142B; text-shadow: 2px 2px 5px #000;';
+    }
+    if (t.includes('ENGLAND') || t === 'ENG') {
+        return 'background: linear-gradient(to right, #FFF 40%, #C8102E 40%, #C8102E 60%, #FFF 60%), linear-gradient(to bottom, #FFF 40%, #C8102E 40%, #C8102E 60%, #FFF 60%); background-blend-mode: multiply; color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 6px #000;';
+    }
+    if (t.includes('SRI LANKA') || t === 'SL') {
+        return 'background: linear-gradient(to right, #00534E 0%, #00534E 16%, #EB7400 16%, #EB7400 32%, #8D153A 32%, #8D153A 100%); color: #FFBE29; border-color: #FFBE29; text-shadow: 2px 2px 5px #000;';
+    }
+    if (t.includes('WEST INDIES') || t === 'WI') {
+        return 'background: linear-gradient(135deg, #7B0041 0%, #4A0027 100%); color: #FFD700; border-color: #FFD700; text-shadow: 2px 2px 5px #000;';
+    }
+    if (t.includes('AFGHANISTAN') || t === 'AFG') {
+        return 'background: linear-gradient(to right, #000000 33%, #D32011 33%, #D32011 66%, #006A4E 66%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    }
+    if (t.includes('IRELAND') || t === 'IRE') {
+        return 'background: linear-gradient(to right, #169B62 33%, #FFFFFF 33%, #FFFFFF 66%, #FF883E 66%); color: #111111; border-color: #fff; text-shadow: 0 0 6px rgba(255,255,255,0.9);';
+    }
+    if (t.includes('ZIMBABWE') || t === 'ZIM') {
+        return 'background: linear-gradient(to bottom, #009739 14%, #FFD200 14%, #FFD200 28%, #EF3340 28%, #EF3340 72%, #FFD200 72%, #FFD200 86%, #009739 86%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    }
+
+    // Fallback default flag style
+    return 'background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+}
+
+const flag1Style = getTeamFlagStyle(sheetData.team1);
+const flag2Style = getTeamFlagStyle(sheetData.team2);
+
 // 🚀 SMART LOGO FINDER
 let logoBase64 = '';
 try {
@@ -100,9 +148,7 @@ const myHtml = `
         .video-container { width: 1080px; height: 1920px; background-color: #000; font-family: 'Impact', sans-serif; position: absolute; top: 0; left: 0; overflow: hidden; margin: 0; box-shadow: none; border: none; }
         
         .header-top { position: absolute; top: 60px; width: 100%; display: flex; justify-content: center; align-items: center; gap: 30px; z-index: 20; animation: headerDrop 12s linear forwards; }
-        .flag { min-width: 180px; padding: 0 20px; height: 110px; border-radius: 8px; border: 3px solid #fff; display: flex; justify-content: center; align-items: center; font-size: 42px; color: white; box-shadow: 0 0 15px rgba(255,255,255,0.3); animation: floatFlag 3s ease-in-out infinite; }
-        .flag-ind { background: linear-gradient(to bottom, #FF9933, #FFF, #138808); color: #000080; }
-        .flag-nz { background: #00247D; border-color: red; }
+        .flag { min-width: 180px; padding: 0 24px; height: 110px; border-radius: 8px; border: 3px solid #fff; display: flex; justify-content: center; align-items: center; font-size: 40px; font-weight: bold; letter-spacing: 1px; white-space: nowrap; color: white; box-shadow: 0 0 15px rgba(255,255,255,0.3); animation: floatFlag 3s ease-in-out infinite; }
         .vs-text { font-size: 75px; font-style: italic; font-weight: bold; background: linear-gradient(to bottom, #FFDF00, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.8)) drop-shadow(0px 0px 15px rgba(255,215,0,0.6)); animation: pulseVS 1.5s ease-in-out infinite alternate; margin: 0 20px; }
         
         .footer { position: absolute; bottom: 40px; width: 100%; display: flex; justify-content: space-around; align-items: center; z-index: 20; }
@@ -182,9 +228,9 @@ const myHtml = `
 <body>
     <div class="video-container">
         <div class="header-top">
-            <div class="flag flag-ind" id="flag1">${sheetData.team1}</div>
+            <div class="flag" id="flag1" style="${flag1Style}">${sheetData.team1}</div>
             <div class="vs-text">V/S</div>
-            <div class="flag flag-nz" id="flag2">${sheetData.team2}</div>
+            <div class="flag" id="flag2" style="${flag2Style}">${sheetData.team2}</div>
         </div>
         
         <div class="footer">
