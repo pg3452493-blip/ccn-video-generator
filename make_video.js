@@ -3,7 +3,6 @@ const ffmpeg = require('fluent-ffmpeg');
 const path = require('path');
 const fs = require('fs');
 
-// 🚀 DYNAMIC SHEET DATA (FROM ENV / WORKFLOW INPUTS)
 const sheetData = {
     playerName: process.env.PLAYER_NAME || 'SHAI HOPE',
     team1: process.env.TEAM_1 || 'INDIA',
@@ -16,14 +15,12 @@ const sheetData = {
     imageUrl: process.env.IMAGE_URL || 'https://images.unsplash.com/photo-1593341646782-e0b495cff86d?w=500'
 };
 
-console.log("📊 LOADED SHEET DATA:", JSON.stringify(sheetData, null, 2));
+console.log('LOADED SHEET DATA:', JSON.stringify(sheetData, null, 2));
 
-// 🔥 UNIVERSAL TEAM SHORT CODE GENERATOR (ALL INTERNATIONAL + ALL LEAGUES)
 function getShortCode(team) {
     const t = (team || '').toUpperCase().trim();
 
     const map = {
-        // 🌍 ALL INTERNATIONAL TEAMS
         'INDIA': 'IND', 'IND': 'IND',
         'AUSTRALIA': 'AUS', 'AUS': 'AUS',
         'SOUTH AFRICA': 'SA', 'SA': 'SA', 'RSA': 'SA',
@@ -48,7 +45,6 @@ function getShortCode(team) {
         'UGANDA': 'UGA', 'UGA': 'UGA',
         'PAPUA NEW GUINEA': 'PNG', 'PNG': 'PNG',
 
-        // 🏏 IPL & WPL
         'CHENNAI SUPER KINGS': 'CSK', 'CSK': 'CSK',
         'MUMBAI INDIANS': 'MI', 'MI': 'MI',
         'ROYAL CHALLENGERS BENGALURU': 'RCB', 'ROYAL CHALLENGERS BANGALORE': 'RCB', 'RCB': 'RCB',
@@ -65,45 +61,37 @@ function getShortCode(team) {
         'UP WARRIORZ': 'UPW', 'UPW': 'UPW',
         'GUJARAT GIANTS': 'GG', 'GG': 'GG',
 
-        // 🇦🇺 BBL & WBBL
         'MELBOURNE STARS': 'STA', 'MELBOURNE RENEGADES': 'REN',
         'SYDNEY SIXERS': 'SIX', 'SYDNEY THUNDER': 'THU',
         'PERTH SCORCHERS': 'SCO', 'HOBART HURRICANES': 'HUR',
         'ADELAIDE STRIKERS': 'STR', 'BRISBANE HEAT': 'HEA',
 
-        // 🇵🇰 PSL
         'LAHORE QALANDARS': 'LAH', 'KARACHI KINGS': 'KAR',
         'ISLAMABAD UNITED': 'ISL', 'PESHAWAR ZALMI': 'PES',
         'MULTAN SULTANS': 'MUL', 'QUETTA GLADIATORS': 'QUE',
 
-        // 🌴 CPL & WCPL
         'TRINBAGO KNIGHT RIDERS': 'TKR', 'BARBADOS ROYALS': 'BR',
         'GUYANA AMAZON WARRIORS': 'GAW', 'JAMAICA TALLAWAHS': 'JT',
         'SAINT LUCIA KINGS': 'SLK', 'ANTIGUA AND BARBUDA FALCONS': 'ABF',
         'ST KITTS AND NEVIS PATRIOTS': 'SNP',
 
-        // 🇧🇩 BPL
         'COMILLA VICTORIANS': 'COV', 'FORTUNE BARISHAL': 'FBA',
         'RANGPUR RIDERS': 'RAN', 'DHAKA CAPITALS': 'DHA',
         'CHITTAGONG KINGS': 'CHK', 'KHULNA TIGERS': 'KHT', 'SYLHET STRIKERS': 'SYS',
 
-        // 🇿🇦 SA20
         'JOBURG SUPER KINGS': 'JSK', 'MI CAPE TOWN': 'MICT',
         'PRETORIA CAPITALS': 'PC', 'PAARL ROYALS': 'PR',
         'SUNRISERS EASTERN CAPE': 'SEC', 'DURBAN SUPER GIANTS': 'DSG',
 
-        // 🇦🇪 ILT20
         'DUBAI CAPITALS': 'DC', 'DESERT VIPERS': 'DV',
         'GULF GIANTS': 'GG', 'MI EMIRATES': 'MIE',
         'SHARJAH WARRIORS': 'SW', 'ABU DHABI KNIGHT RIDERS': 'ADKR',
 
-        // 🏴󠁧󠁢󠁥󠁮󠁧󠁿 THE HUNDRED
         'BIRMINGHAM PHOENIX': 'BPH', 'LONDON SPIRIT': 'LNS',
         'MANCHESTER ORIGINALS': 'MNR', 'NORTHERN SUPERCHARGERS': 'NOS',
         'OVAL INVINCIBLES': 'OVI', 'SOUTHERN BRAVE': 'SOB',
         'TRENT ROCKETS': 'TRT', 'WELSH FIRE': 'WEF',
 
-        // 🇺🇸 MLC
         'LOS ANGELES KNIGHT RIDERS': 'LAKR', 'MI NEW YORK': 'MINY',
         'SAN FRANCISCO UNICORNS': 'SFU', 'SEATTLE ORCAS': 'SEA',
         'TEXAS SUPER KINGS': 'TSK', 'WASHINGTON FREEDOM': 'WAF'
@@ -170,10 +158,9 @@ function generateViralMetadata(data) {
 }
 
 const viralMeta = generateViralMetadata(sheetData);
-console.log("🔥 GENERATED VIRAL TITLE:", viralMeta.title);
-console.log("🏷️ GENERATED HASHTAGS:", viralMeta.hashtags);
+console.log('GENERATED VIRAL TITLE:', viralMeta.title);
+console.log('GENERATED HASHTAGS:', viralMeta.hashtags);
 
-// 🏳️ UNIVERSAL TEAM FLAG + LEAGUE STYLE + WOMEN BADGE + OVERFLOW-SAFE HELPER
 function buildTeamBadgeHtml(teamName, elementId) {
     const raw = (teamName || 'TEAM').trim();
     const t = raw.toUpperCase();
@@ -182,7 +169,6 @@ function buildTeamBadgeHtml(teamName, elementId) {
 
     let style = 'background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
 
-    // 🌍 International Teams
     if (t.includes('INDIA') || t === 'IND') {
         style = 'background: linear-gradient(to bottom, #FF9933 0%, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%, #138808 100%); color: #000080; border-color: #fff; text-shadow: 0 0 6px rgba(255,255,255,0.9);';
     } else if (t.includes('AUSTRALIA') || t === 'AUS') {
@@ -221,10 +207,7 @@ function buildTeamBadgeHtml(teamName, elementId) {
         style = 'background: linear-gradient(135deg, #002868 0%, #BF0A30 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
     } else if (t.includes('CANADA') || t === 'CAN') {
         style = 'background: linear-gradient(to right, #FF0000 25%, #FFFFFF 25%, #FFFFFF 75%, #FF0000 75%); color: #FF0000; border-color: #fff; text-shadow: 0 0 5px #fff;';
-    }
-
-    // 🏏 League / Franchise Teams
-    else if (t.includes('CHENNAI') || t === 'CSK') {
+    } else if (t.includes('CHENNAI') || t === 'CSK') {
         style = 'background: linear-gradient(135deg, #F9CD05 0%, #E0A800 65%, #1D418C 100%); color: #0F234C; border-color: #FFD700; text-shadow: 0 0 4px rgba(255,255,255,0.7);';
     } else if (t.includes('MUMBAI') || t === 'MI') {
         style = 'background: linear-gradient(135deg, #004BA0 0%, #002855 70%, #D1AB3E 100%); color: #FFD700; border-color: #D1AB3E; text-shadow: 2px 2px 4px #000;';
@@ -266,17 +249,13 @@ function buildTeamBadgeHtml(teamName, elementId) {
         style = 'background: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%); color: #FFD700; border-color: #FFD700; text-shadow: 2px 2px 4px #000;';
     }
 
-    const womenPill = isWomen
-        ? `<span class="women-pill">W</span>`
-        : '';
-
+    const womenPill = isWomen ? '<span class="women-pill">W</span>' : '';
     return `<div class="flag" id="${elementId}" style="${style}" title="${raw}"><span class="flag-label">${shortLabel}</span>${womenPill}</div>`;
 }
 
 const flag1Html = buildTeamBadgeHtml(sheetData.team1, 'flag1');
 const flag2Html = buildTeamBadgeHtml(sheetData.team2, 'flag2');
 
-// 🚀 SMART LOGO FINDER
 let logoBase64 = '';
 try {
     const files = fs.readdirSync(__dirname);
@@ -285,15 +264,14 @@ try {
         const logoPath = path.join(__dirname, targetFile);
         const logoData = fs.readFileSync(logoPath);
         logoBase64 = `data:image/jpeg;base64,${logoData.toString('base64')}`;
-        console.log(`✅ SUCCESS: '${targetFile}' mil gayi aur code mein load ho gayi!`);
+        console.log(`SUCCESS: '${targetFile}' loaded.`);
     } else {
-        console.error("❌ ALERT: Folder mein koi 'logo' wali file nahi mili!");
+        console.error("ALERT: Koi 'logo' wali file nahi mili!");
     }
 } catch (err) {
-    console.error("❌ Error reading logo:", err);
+    console.error('Error reading logo:', err);
 }
 
-// 🎵 ONLY YOUR 16 SONGS (01.mp3 - 16.mp3) ROTATION
 function getRotatingSong() {
     const allowedExts = ['.mp3', '.wav', '.m4a', '.aac', '.ogg'];
     const searchDirs = [
@@ -308,7 +286,6 @@ function getRotatingSong() {
     for (const dir of searchDirs) {
         if (!fs.existsSync(dir)) continue;
 
-        // Pehle 01..16 numbered tracks check karo
         const numberedSongs = fs.readdirSync(dir)
             .filter(f => {
                 const ext = path.extname(f).toLowerCase();
@@ -322,7 +299,6 @@ function getRotatingSong() {
             break;
         }
 
-        // Agar numbered naam nahi hain toh directory ke audio tracks lo
         const fallbackSongs = fs.readdirSync(dir)
             .filter(f => allowedExts.includes(path.extname(f).toLowerCase()))
             .sort()
@@ -335,7 +311,7 @@ function getRotatingSong() {
     }
 
     if (allSongs.length === 0) {
-        console.warn("⚠️ WARNING: Koi song file nahi mili! Video bina audio ke banegi.");
+        console.warn('WARNING: Koi song file nahi mili! Video bina audio ke banegi.');
         return null;
     }
 
@@ -350,13 +326,12 @@ function getRotatingSong() {
     }
 
     const chosenSong = allSongs[selectedIndex];
-    console.log(`🎶 SONG ROTATION [${selectedIndex + 1}/${allSongs.length}]: '${path.basename(chosenSong)}' select hua!`);
+    console.log(`SONG ROTATION [${selectedIndex + 1}/${allSongs.length}]: '${path.basename(chosenSong)}' selected.`);
     return chosenSong;
 }
 
 const chosenSongPath = getRotatingSong();
 
-// 🚀 TERA FINAL HTML ENGINE (DYNAMIC DATA + 12s TIMELINE + OVERFLOW SAFE) 🚀
 const myHtml = `
 <!DOCTYPE html>
 <html lang="en">
@@ -531,8 +506,8 @@ const myHtml = `
 
 async function startRendering() {
     const fps = 30;
-    const duration = 12; // Exact 12 seconds
-    const totalFrames = fps * duration; // 360 frames
+    const duration = 12;
+    const totalFrames = fps * duration;
     const frameDir = path.join(__dirname, 'frames');
 
     if (fs.existsSync(frameDir)) {
@@ -540,7 +515,7 @@ async function startRendering() {
     }
     fs.mkdirSync(frameDir);
 
-    console.log("🚀 Browser launch ho raha hai...");
+    console.log('Browser launch ho raha hai...');
     const browser = await puppeteer.launch({
         executablePath: puppeteer.executablePath(),
         headless: true,
@@ -585,7 +560,7 @@ async function startRendering() {
         };
     });
 
-    console.log(`📸 Exact ${totalFrames} frames (12s @ ${fps}fps) render ho rahe hain...`);
+    console.log(`Exact ${totalFrames} frames (12s @ ${fps}fps) render ho rahe hain...`);
 
     for (let i = 0; i < totalFrames; i++) {
         const currentTimeSec = i / fps;
@@ -599,7 +574,7 @@ async function startRendering() {
     }
 
     await browser.close();
-    console.log("✅ Saare 360 frames capture ho gaye! Ab FFmpeg video + song merge kar raha hai...");
+    console.log('Saare 360 frames capture ho gaye! Ab FFmpeg video + song merge kar raha hai...');
 
     const fileName = `ccn_logic_final_${Date.now()}.mp4`;
     const ffmpegCommand = ffmpeg().input(path.join(frameDir, 'frame_%04d.jpg')).inputFPS(fps);
@@ -631,12 +606,12 @@ async function startRendering() {
     ffmpegCommand
         .save(fileName)
         .on('end', () => {
-            console.log(`🎉 SUCCESS! Video + Song ready ho gayi: ${fileName}`);
+            console.log(`SUCCESS! Video + Song ready ho gayi: ${fileName}`);
             fs.rmSync(frameDir, { recursive: true, force: true });
             process.exit(0);
         })
         .on('error', (err) => {
-            console.error("❌ FFmpeg Error:", err);
+            console.error('FFmpeg Error:', err);
             process.exit(1);
         });
 }
