@@ -18,24 +18,108 @@ const sheetData = {
 
 console.log("📊 LOADED SHEET DATA:", JSON.stringify(sheetData, null, 2));
 
-// 🔥 VIRAL TITLE & HASHTAG GENERATOR
+// 🔥 UNIVERSAL TEAM SHORT CODE GENERATOR (ALL INTERNATIONAL + ALL LEAGUES)
 function getShortCode(team) {
     const t = (team || '').toUpperCase().trim();
+
     const map = {
-        'INDIA': 'IND',
-        'AUSTRALIA': 'AUS',
-        'SOUTH AFRICA': 'SA',
-        'BANGLADESH': 'BAN',
-        'PAKISTAN': 'PAK',
-        'NEW ZEALAND': 'NZ',
-        'ENGLAND': 'ENG',
-        'SRI LANKA': 'SL',
-        'WEST INDIES': 'WI',
-        'AFGHANISTAN': 'AFG',
-        'IRELAND': 'IRE',
-        'ZIMBABWE': 'ZIM'
+        // 🌍 ALL INTERNATIONAL TEAMS
+        'INDIA': 'IND', 'IND': 'IND',
+        'AUSTRALIA': 'AUS', 'AUS': 'AUS',
+        'SOUTH AFRICA': 'SA', 'SA': 'SA', 'RSA': 'SA',
+        'PAKISTAN': 'PAK', 'PAK': 'PAK',
+        'ENGLAND': 'ENG', 'ENG': 'ENG',
+        'NEW ZEALAND': 'NZ', 'NZ': 'NZ',
+        'SRI LANKA': 'SL', 'SL': 'SL',
+        'BANGLADESH': 'BAN', 'BAN': 'BAN', 'BD': 'BAN',
+        'WEST INDIES': 'WI', 'WI': 'WI',
+        'AFGHANISTAN': 'AFG', 'AFG': 'AFG',
+        'IRELAND': 'IRE', 'IRE': 'IRE',
+        'ZIMBABWE': 'ZIM', 'ZIM': 'ZIM',
+        'NETHERLANDS': 'NED', 'NED': 'NED',
+        'SCOTLAND': 'SCO', 'SCO': 'SCO',
+        'NAMIBIA': 'NAM', 'NAM': 'NAM',
+        'NEPAL': 'NEP', 'NEP': 'NEP',
+        'UAE': 'UAE', 'UNITED ARAB EMIRATES': 'UAE',
+        'USA': 'USA', 'UNITED STATES': 'USA',
+        'CANADA': 'CAN', 'CAN': 'CAN',
+        'OMAN': 'OMA', 'OMA': 'OMA',
+        'KENYA': 'KEN', 'KEN': 'KEN',
+        'UGANDA': 'UGA', 'UGA': 'UGA',
+        'PAPUA NEW GUINEA': 'PNG', 'PNG': 'PNG',
+
+        // 🏏 IPL & WPL
+        'CHENNAI SUPER KINGS': 'CSK', 'CSK': 'CSK',
+        'MUMBAI INDIANS': 'MI', 'MI': 'MI',
+        'ROYAL CHALLENGERS BENGALURU': 'RCB', 'ROYAL CHALLENGERS BANGALORE': 'RCB', 'RCB': 'RCB',
+        'KOLKATA KNIGHT RIDERS': 'KKR', 'KKR': 'KKR',
+        'DELHI CAPITALS': 'DC', 'DC': 'DC',
+        'RAJASTHAN ROYALS': 'RR', 'RR': 'RR',
+        'SUNRISERS HYDERABAD': 'SRH', 'SRH': 'SRH',
+        'PUNJAB KINGS': 'PBKS', 'PBKS': 'PBKS',
+        'LUCKNOW SUPER GIANTS': 'LSG', 'LSG': 'LSG',
+        'GUJARAT TITANS': 'GT', 'GT': 'GT',
+        'DELHI CAPITALS WOMEN': 'DCW',
+        'MUMBAI INDIANS WOMEN': 'MIW',
+        'ROYAL CHALLENGERS BENGALURU WOMEN': 'RCBW', 'ROYAL CHALLENGERS BANGALORE WOMEN': 'RCBW',
+        'UP WARRIORZ': 'UPW', 'UPW': 'UPW',
+        'GUJARAT GIANTS': 'GG', 'GG': 'GG',
+
+        // 🇦🇺 BBL & WBBL
+        'MELBOURNE STARS': 'STA', 'MELBOURNE RENEGADES': 'REN',
+        'SYDNEY SIXERS': 'SIX', 'SYDNEY THUNDER': 'THU',
+        'PERTH SCORCHERS': 'SCO', 'HOBART HURRICANES': 'HUR',
+        'ADELAIDE STRIKERS': 'STR', 'BRISBANE HEAT': 'HEA',
+
+        // 🇵🇰 PSL
+        'LAHORE QALANDARS': 'LAH', 'KARACHI KINGS': 'KAR',
+        'ISLAMABAD UNITED': 'ISL', 'PESHAWAR ZALMI': 'PES',
+        'MULTAN SULTANS': 'MUL', 'QUETTA GLADIATORS': 'QUE',
+
+        // 🌴 CPL & WCPL
+        'TRINBAGO KNIGHT RIDERS': 'TKR', 'BARBADOS ROYALS': 'BR',
+        'GUYANA AMAZON WARRIORS': 'GAW', 'JAMAICA TALLAWAHS': 'JT',
+        'SAINT LUCIA KINGS': 'SLK', 'ANTIGUA AND BARBUDA FALCONS': 'ABF',
+        'ST KITTS AND NEVIS PATRIOTS': 'SNP',
+
+        // 🇧🇩 BPL
+        'COMILLA VICTORIANS': 'COV', 'FORTUNE BARISHAL': 'FBA',
+        'RANGPUR RIDERS': 'RAN', 'DHAKA CAPITALS': 'DHA',
+        'CHITTAGONG KINGS': 'CHK', 'KHULNA TIGERS': 'KHT', 'SYLHET STRIKERS': 'SYS',
+
+        // 🇿🇦 SA20
+        'JOBURG SUPER KINGS': 'JSK', 'MI CAPE TOWN': 'MICT',
+        'PRETORIA CAPITALS': 'PC', 'PAARL ROYALS': 'PR',
+        'SUNRISERS EASTERN CAPE': 'SEC', 'DURBAN SUPER GIANTS': 'DSG',
+
+        // 🇦🇪 ILT20
+        'DUBAI CAPITALS': 'DC', 'DESERT VIPERS': 'DV',
+        'GULF GIANTS': 'GG', 'MI EMIRATES': 'MIE',
+        'SHARJAH WARRIORS': 'SW', 'ABU DHABI KNIGHT RIDERS': 'ADKR',
+
+        // 🏴󠁧󠁢󠁥󠁮󠁧󠁿 THE HUNDRED
+        'BIRMINGHAM PHOENIX': 'BPH', 'LONDON SPIRIT': 'LNS',
+        'MANCHESTER ORIGINALS': 'MNR', 'NORTHERN SUPERCHARGERS': 'NOS',
+        'OVAL INVINCIBLES': 'OVI', 'SOUTHERN BRAVE': 'SOB',
+        'TRENT ROCKETS': 'TRT', 'WELSH FIRE': 'WEF',
+
+        // 🇺🇸 MLC
+        'LOS ANGELES KNIGHT RIDERS': 'LAKR', 'MI NEW YORK': 'MINY',
+        'SAN FRANCISCO UNICORNS': 'SFU', 'SEATTLE ORCAS': 'SEA',
+        'TEXAS SUPER KINGS': 'TSK', 'WASHINGTON FREEDOM': 'WAF'
     };
+
     if (map[t]) return map[t];
+
+    const cleanedWords = t
+        .replace(/\b(WOMEN|WOMENS|MEN|MENS|XI|A|U19|SUPER|KINGS|INDIANS|ROYALS|CAPITALS|KNIGHT|RIDERS|CHALLENGERS|GIANTS|TITANS|WARRIORS|STARS|RENEGADES|SIXERS|THUNDER|SCORCHERS|HURRICANES|STRIKERS|HEAT|QALANDARS|ZALMI|SULTANS|GLADIATORS|TALLAWAHS|FALCONS|PATRIOTS|VICTORIANS|BARISHAL|TIGERS|VIPERS|PHOENIX|SPIRIT|ORIGINALS|SUPERCHARGERS|INVINCIBLES|BRAVE|ROCKETS|FIRE|UNICORNS|ORCAS|FREEDOM)\b/g, '')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+    if (cleanedWords.length >= 2) {
+        return `${cleanedWords[0][0]}${cleanedWords[1][0]}`.toUpperCase();
+    }
     return t.replace(/[^A-Z0-9]/g, '').slice(0, 3) || 'TEAM';
 }
 
@@ -89,52 +173,108 @@ const viralMeta = generateViralMetadata(sheetData);
 console.log("🔥 GENERATED VIRAL TITLE:", viralMeta.title);
 console.log("🏷️ GENERATED HASHTAGS:", viralMeta.hashtags);
 
-// 🏳️ AUTOMATIC TEAM FLAG STYLE HELPER
-function getTeamFlagStyle(teamName) {
-    const t = (teamName || '').toUpperCase().trim();
+// 🏳️ UNIVERSAL TEAM FLAG + LEAGUE STYLE + WOMEN BADGE + OVERFLOW-SAFE HELPER
+function buildTeamBadgeHtml(teamName, elementId) {
+    const raw = (teamName || 'TEAM').trim();
+    const t = raw.toUpperCase();
+    const isWomen = /\b(WOMEN|WOMENS|W)\b/i.test(raw);
+    const shortLabel = getShortCode(raw);
 
+    let style = 'background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+
+    // 🌍 International Teams
     if (t.includes('INDIA') || t === 'IND') {
-        return 'background: linear-gradient(to bottom, #FF9933 0%, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%, #138808 100%); color: #000080; border-color: #fff; text-shadow: 0 0 6px rgba(255,255,255,0.9);';
-    }
-    if (t.includes('AUSTRALIA') || t === 'AUS') {
-        return 'background: linear-gradient(135deg, #00008B 0%, #001f5c 65%, #FFD700 100%); color: #FFD700; border-color: #FFD700; text-shadow: 2px 2px 4px #000;';
-    }
-    if (t.includes('SOUTH AFRICA') || t === 'SA' || t === 'RSA') {
-        return 'background: linear-gradient(to bottom, #E03C31 0%, #E03C31 30%, #007749 30%, #007749 70%, #001489 70%, #001489 100%); color: #FFB81C; border-color: #fff; text-shadow: 2px 2px 5px #000;';
-    }
-    if (t.includes('BANGLADESH') || t === 'BAN' || t === 'BD') {
-        return 'background: radial-gradient(circle, #F42A41 34%, #006A4E 36%, #006A4E 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
-    }
-    if (t.includes('PAKISTAN') || t === 'PAK') {
-        return 'background: linear-gradient(to right, #FFFFFF 0%, #FFFFFF 25%, #01411C 25%, #01411C 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
-    }
-    if (t.includes('NEW ZEALAND') || t === 'NZ') {
-        return 'background: linear-gradient(135deg, #00247D 0%, #000000 75%, #CC142B 100%); color: #FFFFFF; border-color: #CC142B; text-shadow: 2px 2px 5px #000;';
-    }
-    if (t.includes('ENGLAND') || t === 'ENG') {
-        return 'background: linear-gradient(to right, #FFF 40%, #C8102E 40%, #C8102E 60%, #FFF 60%), linear-gradient(to bottom, #FFF 40%, #C8102E 40%, #C8102E 60%, #FFF 60%); background-blend-mode: multiply; color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 6px #000;';
-    }
-    if (t.includes('SRI LANKA') || t === 'SL') {
-        return 'background: linear-gradient(to right, #00534E 0%, #00534E 16%, #EB7400 16%, #EB7400 32%, #8D153A 32%, #8D153A 100%); color: #FFBE29; border-color: #FFBE29; text-shadow: 2px 2px 5px #000;';
-    }
-    if (t.includes('WEST INDIES') || t === 'WI') {
-        return 'background: linear-gradient(135deg, #7B0041 0%, #4A0027 100%); color: #FFD700; border-color: #FFD700; text-shadow: 2px 2px 5px #000;';
-    }
-    if (t.includes('AFGHANISTAN') || t === 'AFG') {
-        return 'background: linear-gradient(to right, #000000 33%, #D32011 33%, #D32011 66%, #006A4E 66%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
-    }
-    if (t.includes('IRELAND') || t === 'IRE') {
-        return 'background: linear-gradient(to right, #169B62 33%, #FFFFFF 33%, #FFFFFF 66%, #FF883E 66%); color: #111111; border-color: #fff; text-shadow: 0 0 6px rgba(255,255,255,0.9);';
-    }
-    if (t.includes('ZIMBABWE') || t === 'ZIM') {
-        return 'background: linear-gradient(to bottom, #009739 14%, #FFD200 14%, #FFD200 28%, #EF3340 28%, #EF3340 72%, #FFD200 72%, #FFD200 86%, #009739 86%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+        style = 'background: linear-gradient(to bottom, #FF9933 0%, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%, #138808 100%); color: #000080; border-color: #fff; text-shadow: 0 0 6px rgba(255,255,255,0.9);';
+    } else if (t.includes('AUSTRALIA') || t === 'AUS') {
+        style = 'background: linear-gradient(135deg, #00008B 0%, #001f5c 65%, #FFD700 100%); color: #FFD700; border-color: #FFD700; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('SOUTH AFRICA') || t === 'SA' || t === 'RSA') {
+        style = 'background: linear-gradient(to bottom, #E03C31 0%, #E03C31 30%, #007749 30%, #007749 70%, #001489 70%, #001489 100%); color: #FFB81C; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    } else if (t.includes('BANGLADESH') || t === 'BAN' || t === 'BD') {
+        style = 'background: radial-gradient(circle, #F42A41 34%, #006A4E 36%, #006A4E 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    } else if (t.includes('PAKISTAN') || t === 'PAK') {
+        style = 'background: linear-gradient(to right, #FFFFFF 0%, #FFFFFF 25%, #01411C 25%, #01411C 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    } else if (t.includes('NEW ZEALAND') || t === 'NZ') {
+        style = 'background: linear-gradient(135deg, #00247D 0%, #000000 75%, #CC142B 100%); color: #FFFFFF; border-color: #CC142B; text-shadow: 2px 2px 5px #000;';
+    } else if (t.includes('ENGLAND') || t === 'ENG') {
+        style = 'background: linear-gradient(to right, #FFF 40%, #C8102E 40%, #C8102E 60%, #FFF 60%), linear-gradient(to bottom, #FFF 40%, #C8102E 40%, #C8102E 60%, #FFF 60%); background-blend-mode: multiply; color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 6px #000;';
+    } else if (t.includes('SRI LANKA') || t === 'SL') {
+        style = 'background: linear-gradient(to right, #00534E 0%, #00534E 16%, #EB7400 16%, #EB7400 32%, #8D153A 32%, #8D153A 100%); color: #FFBE29; border-color: #FFBE29; text-shadow: 2px 2px 5px #000;';
+    } else if (t.includes('WEST INDIES') || t === 'WI') {
+        style = 'background: linear-gradient(135deg, #7B0041 0%, #4A0027 100%); color: #FFD700; border-color: #FFD700; text-shadow: 2px 2px 5px #000;';
+    } else if (t.includes('AFGHANISTAN') || t === 'AFG') {
+        style = 'background: linear-gradient(to right, #000000 33%, #D32011 33%, #D32011 66%, #006A4E 66%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    } else if (t.includes('IRELAND') || t === 'IRE') {
+        style = 'background: linear-gradient(to right, #169B62 33%, #FFFFFF 33%, #FFFFFF 66%, #FF883E 66%); color: #111111; border-color: #fff; text-shadow: 0 0 6px rgba(255,255,255,0.9);';
+    } else if (t.includes('ZIMBABWE') || t === 'ZIM') {
+        style = 'background: linear-gradient(to bottom, #009739 14%, #FFD200 14%, #FFD200 28%, #EF3340 28%, #EF3340 72%, #FFD200 72%, #FFD200 86%, #009739 86%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 5px #000;';
+    } else if (t.includes('NETHERLANDS') || t === 'NED') {
+        style = 'background: linear-gradient(to bottom, #AE1C28 33%, #FFFFFF 33%, #FFFFFF 66%, #21468B 66%); color: #FF6600; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('SCOTLAND') || t === 'SCO') {
+        style = 'background: linear-gradient(135deg, #005EB8 0%, #003366 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('NAMIBIA') || t === 'NAM') {
+        style = 'background: linear-gradient(135deg, #003580 0%, #D21034 50%, #009543 100%); color: #FFD700; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('NEPAL') || t === 'NEP') {
+        style = 'background: linear-gradient(135deg, #DC143C 0%, #003893 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('UAE') || t.includes('EMIRATES')) {
+        style = 'background: linear-gradient(to right, #FF0000 25%, #00732F 25%, #00732F 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t === 'USA' || t.includes('UNITED STATES')) {
+        style = 'background: linear-gradient(135deg, #002868 0%, #BF0A30 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('CANADA') || t === 'CAN') {
+        style = 'background: linear-gradient(to right, #FF0000 25%, #FFFFFF 25%, #FFFFFF 75%, #FF0000 75%); color: #FF0000; border-color: #fff; text-shadow: 0 0 5px #fff;';
     }
 
-    return 'background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    // 🏏 League / Franchise Teams
+    else if (t.includes('CHENNAI') || t === 'CSK') {
+        style = 'background: linear-gradient(135deg, #F9CD05 0%, #E0A800 65%, #1D418C 100%); color: #0F234C; border-color: #FFD700; text-shadow: 0 0 4px rgba(255,255,255,0.7);';
+    } else if (t.includes('MUMBAI') || t === 'MI') {
+        style = 'background: linear-gradient(135deg, #004BA0 0%, #002855 70%, #D1AB3E 100%); color: #FFD700; border-color: #D1AB3E; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('BANGALORE') || t.includes('BENGALURU') || t === 'RCB') {
+        style = 'background: linear-gradient(135deg, #EC1C24 0%, #1C1C1C 75%, #D4AF37 100%); color: #FFD700; border-color: #FFD700; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('KOLKATA') || t === 'KKR') {
+        style = 'background: linear-gradient(135deg, #3A225D 0%, #1F1135 70%, #B3995D 100%); color: #F2D680; border-color: #F2D680; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('DELHI') || t === 'DC') {
+        style = 'background: linear-gradient(135deg, #00008B 0%, #17449E 55%, #EF1B23 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('RAJASTHAN') || t === 'RR') {
+        style = 'background: linear-gradient(135deg, #EA1A85 0%, #254AA5 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('HYDERABAD') || t === 'SRH') {
+        style = 'background: linear-gradient(135deg, #FF822A 0%, #B83A00 75%, #000000 100%); color: #FFFFFF; border-color: #FF822A; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('PUNJAB') || t === 'PBKS') {
+        style = 'background: linear-gradient(135deg, #ED1B24 0%, #9E0B12 75%, #DDC576 100%); color: #FFFFFF; border-color: #DDC576; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('LUCKNOW') || t === 'LSG') {
+        style = 'background: linear-gradient(135deg, #0057E7 0%, #002D72 70%, #F7941D 100%); color: #FFFFFF; border-color: #F7941D; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('GUJARAT') || t === 'GT') {
+        style = 'background: linear-gradient(135deg, #1B2133 0%, #0E1324 65%, #D4AF37 100%); color: #E8C568; border-color: #E8C568; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('LAHORE') || t === 'LAH') {
+        style = 'background: linear-gradient(135deg, #00A651 0%, #005A2B 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('KARACHI') || t === 'KAR') {
+        style = 'background: linear-gradient(135deg, #0066B2 0%, #002B5C 100%); color: #FFD700; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('ISLAMABAD') || t === 'ISL') {
+        style = 'background: linear-gradient(135deg, #E31837 0%, #8B0000 100%); color: #FFD700; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('PESHAWAR') || t === 'PES') {
+        style = 'background: linear-gradient(135deg, #FFC20E 0%, #111111 100%); color: #FFFFFF; border-color: #FFC20E; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('MULTAN') || t === 'MUL') {
+        style = 'background: linear-gradient(135deg, #007A78 0%, #003B3A 100%); color: #FFD700; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('QUETTA') || t === 'QUE') {
+        style = 'background: linear-gradient(135deg, #6A1B9A 0%, #311B92 100%); color: #FFD700; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('TRINBAGO') || t === 'TKR') {
+        style = 'background: linear-gradient(135deg, #E01E37 0%, #111111 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('BARBADOS') || t === 'BR') {
+        style = 'background: linear-gradient(135deg, #00267F 0%, #FFC72C 100%); color: #FFFFFF; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('GUYANA') || t === 'GAW') {
+        style = 'background: linear-gradient(135deg, #009E49 0%, #E31837 100%); color: #FFD700; border-color: #fff; text-shadow: 2px 2px 4px #000;';
+    } else if (t.includes('SYDNEY') || t.includes('MELBOURNE') || t.includes('PERTH') || t.includes('HOBART') || t.includes('ADELAIDE') || t.includes('BRISBANE')) {
+        style = 'background: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%); color: #FFD700; border-color: #FFD700; text-shadow: 2px 2px 4px #000;';
+    }
+
+    const womenPill = isWomen
+        ? `<span class="women-pill">W</span>`
+        : '';
+
+    return `<div class="flag" id="${elementId}" style="${style}" title="${raw}"><span class="flag-label">${shortLabel}</span>${womenPill}</div>`;
 }
 
-const flag1Style = getTeamFlagStyle(sheetData.team1);
-const flag2Style = getTeamFlagStyle(sheetData.team2);
+const flag1Html = buildTeamBadgeHtml(sheetData.team1, 'flag1');
+const flag2Html = buildTeamBadgeHtml(sheetData.team2, 'flag2');
 
 // 🚀 SMART LOGO FINDER
 let logoBase64 = '';
@@ -153,7 +293,7 @@ try {
     console.error("❌ Error reading logo:", err);
 }
 
-// 🎵 SIRF TUMHARE UPLOADED SONGS (01.mp3 - 16.mp3) KA ROTATION
+// 🎵 ONLY YOUR 16 SONGS (01.mp3 - 16.mp3) ROTATION
 function getRotatingSong() {
     const allowedExts = ['.mp3', '.wav', '.m4a', '.aac', '.ogg'];
     const searchDirs = [
@@ -167,16 +307,29 @@ function getRotatingSong() {
 
     for (const dir of searchDirs) {
         if (!fs.existsSync(dir)) continue;
-        const files = fs.readdirSync(dir)
+
+        // Pehle 01..16 numbered tracks check karo
+        const numberedSongs = fs.readdirSync(dir)
             .filter(f => {
                 const ext = path.extname(f).toLowerCase();
-                return allowedExts.includes(ext);
+                return allowedExts.includes(ext) && /^(0?[1-9]|1[0-6])\b/.test(f);
             })
             .sort()
             .map(f => path.join(dir, f));
 
-        if (files.length > 0) {
-            allSongs = files;
+        if (numberedSongs.length > 0) {
+            allSongs = numberedSongs;
+            break;
+        }
+
+        // Agar numbered naam nahi hain toh directory ke audio tracks lo
+        const fallbackSongs = fs.readdirSync(dir)
+            .filter(f => allowedExts.includes(path.extname(f).toLowerCase()))
+            .sort()
+            .map(f => path.join(dir, f));
+
+        if (fallbackSongs.length > 0) {
+            allSongs = fallbackSongs;
             break;
         }
     }
@@ -203,7 +356,7 @@ function getRotatingSong() {
 
 const chosenSongPath = getRotatingSong();
 
-// 🚀 TERA FINAL HTML ENGINE (DYNAMIC DATA + 12s TIMELINE) 🚀
+// 🚀 TERA FINAL HTML ENGINE (DYNAMIC DATA + 12s TIMELINE + OVERFLOW SAFE) 🚀
 const myHtml = `
 <!DOCTYPE html>
 <html lang="en">
@@ -217,45 +370,50 @@ const myHtml = `
         body { margin: 0; padding: 0; background-color: #000; overflow: hidden; display: block; width: 1080px; height: 1920px; }
         .video-container { width: 1080px; height: 1920px; background-color: #000; font-family: 'Impact', sans-serif; position: absolute; top: 0; left: 0; overflow: hidden; margin: 0; box-shadow: none; border: none; }
         
-        .header-top { position: absolute; top: 60px; width: 100%; display: flex; justify-content: center; align-items: center; gap: 30px; z-index: 20; animation: headerDrop 12s linear forwards; }
-        .flag { min-width: 180px; padding: 0 24px; height: 110px; border-radius: 8px; border: 3px solid #fff; display: flex; justify-content: center; align-items: center; font-size: 40px; font-weight: bold; letter-spacing: 1px; white-space: nowrap; color: white; box-shadow: 0 0 15px rgba(255,255,255,0.3); animation: floatFlag 3s ease-in-out infinite; }
-        .vs-text { font-size: 75px; font-style: italic; font-weight: bold; background: linear-gradient(to bottom, #FFDF00, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.8)) drop-shadow(0px 0px 15px rgba(255,215,0,0.6)); animation: pulseVS 1.5s ease-in-out infinite alternate; margin: 0 20px; }
+        .header-top { position: absolute; top: 60px; left: 30px; right: 30px; width: calc(100% - 60px); display: flex; justify-content: center; align-items: center; gap: 20px; z-index: 20; animation: headerDrop 12s linear forwards; }
+        .flag { max-width: 390px; min-width: 170px; padding: 0 22px; height: 110px; border-radius: 10px; border: 3px solid #fff; display: inline-flex; justify-content: center; align-items: center; gap: 10px; font-size: 38px; font-weight: bold; letter-spacing: 1px; color: white; box-shadow: 0 0 15px rgba(255,255,255,0.3); animation: floatFlag 3s ease-in-out infinite; overflow: hidden; }
+        .flag-label { max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .women-pill { background: #8E1B2B; color: #FFFFFF; border: 2px solid #FFD700; border-radius: 6px; padding: 2px 8px; font-size: 24px; line-height: 1.1; text-shadow: none; flex-shrink: 0; }
+        .vs-text { font-size: 72px; font-style: italic; font-weight: bold; background: linear-gradient(to bottom, #FFDF00, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.8)) drop-shadow(0px 0px 15px rgba(255,215,0,0.6)); animation: pulseVS 1.5s ease-in-out infinite alternate; margin: 0 10px; flex-shrink: 0; }
         
-        .footer { position: absolute; bottom: 40px; width: 100%; display: flex; justify-content: space-around; align-items: center; z-index: 20; }
+        .footer { position: absolute; bottom: 40px; left: 24px; right: 24px; width: calc(100% - 48px); display: flex; justify-content: space-between; align-items: center; gap: 16px; z-index: 20; }
         
-        .socials { display: flex; gap: 30px; }
-        .icon { width: 70px; height: 70px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 40px; opacity: 0; animation: flyInIcons 1.5s ease-out forwards; }
+        .socials { display: flex; gap: 22px; flex-shrink: 0; }
+        .icon { width: 68px; height: 68px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 38px; opacity: 0; animation: flyInIcons 1.5s ease-out forwards; }
         .icon.fb { animation-delay: 0.2s; color: #1877F2; } 
-        .icon.wa { animation-delay: 0.4s; color: #25D366; font-size: 45px; } 
+        .icon.wa { animation-delay: 0.4s; color: #25D366; font-size: 42px; } 
         .icon.yt { animation-delay: 0.6s; color: #FF0000; } 
-        .icon.ig { animation-delay: 0.8s; color: #E4405F; font-size: 45px; }
+        .icon.ig { animation-delay: 0.8s; color: #E4405F; font-size: 42px; }
         
-        .logo-container { display: flex; align-items: center; gap: 15px; }
-        .logo-img { width: 110px; height: 110px; object-fit: contain; border-radius: 50%; border: 4px solid gold; background: #000; }
-        .logo { background: #111; color: gold; border: 4px solid gold; border-radius: 15px; padding: 15px 30px; font-size: 40px; white-space: nowrap; }
+        .logo-container { display: flex; align-items: center; gap: 14px; max-width: 560px; overflow: hidden; }
+        .logo-img { width: 105px; height: 105px; object-fit: contain; border-radius: 50%; border: 4px solid gold; background: #000; flex-shrink: 0; }
+        .logo { background: #111; color: gold; border: 4px solid gold; border-radius: 15px; padding: 14px 26px; font-size: 38px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 430px; }
         
-        .scene-1 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; animation: scene1Visibility 12s linear forwards; }
+        .scene-1 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; animation: scene1Visibility 12s linear forwards; overflow: hidden; }
         .s1-bg { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; background: linear-gradient(to bottom, #1a1a1a, #000); z-index: 0; }
         .player-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; animation: s1ImageAnim 12s linear forwards; z-index: 1; overflow: hidden; }
-        .s1-text { position: absolute; top: 250px; font-size: 80px; color: #fff; writing-mode: vertical-rl; text-shadow: 2px 2px 0px #000, 0 0 20px red; letter-spacing: 14px; text-transform: uppercase; z-index: 3; }
-        .s1-text.left { left: 40px; animation: s1LeftText 12s linear forwards; }
-        .s1-text.right { right: 40px; animation: s1RightText 12s linear forwards; }
+        .s1-text { position: absolute; top: 250px; max-height: 1050px; font-size: 72px; color: #fff; writing-mode: vertical-rl; text-shadow: 2px 2px 0px #000, 0 0 20px red; letter-spacing: 10px; text-transform: uppercase; z-index: 3; overflow: hidden; text-overflow: ellipsis; }
+        .s1-text.left { left: 32px; animation: s1LeftText 12s linear forwards; }
+        .s1-text.right { right: 32px; animation: s1RightText 12s linear forwards; }
         .question-box {
             position: absolute;
             top: 980px;
             left: 50%;
+            max-width: 980px;
             transform: translateX(-50%);
             background: rgba(0, 0, 0, 0.82);
             border: 3px solid #FFD700;
             border-radius: 22px;
             padding: 18px 42px;
             color: #FFFFFF;
-            font-size: 76px;
+            font-size: 72px;
             font-weight: bold;
             letter-spacing: 2px;
             text-shadow: 0 4px 12px rgba(0, 0, 0, 0.95);
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             animation: s1QuestionBox 12s linear forwards;
             z-index: 4;
         }
@@ -263,22 +421,22 @@ const myHtml = `
             color: #FFD700;
         }
         
-        .scene-2 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; opacity: 0; animation: scene2Visibility 12s linear forwards; }
+        .scene-2 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; opacity: 0; animation: scene2Visibility 12s linear forwards; overflow: hidden; }
         .s2-bg { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; background: #002200; }
-        .s2-text { position: absolute; top: 250px; font-size: 65px; color: #00ff00; writing-mode: vertical-rl; letter-spacing: 14px; text-transform: lowercase; text-shadow: 2px 2px 5px #000; }
-        .s2-text.left { left: 40px; animation: s2LeftText 12s linear forwards; }
-        .s2-text.right { right: 40px; animation: s2RightText 12s linear forwards; }
+        .s2-text { position: absolute; top: 250px; max-height: 1050px; font-size: 62px; color: #00ff00; writing-mode: vertical-rl; letter-spacing: 10px; text-transform: lowercase; text-shadow: 2px 2px 5px #000; overflow: hidden; text-overflow: ellipsis; }
+        .s2-text.left { left: 32px; animation: s2LeftText 12s linear forwards; }
+        .s2-text.right { right: 32px; animation: s2RightText 12s linear forwards; }
         
-        .next-score-box { position: absolute; top: 230px; left: 50%; transform: translateX(-50%); width: 600px; background: rgba(0, 0, 0, 0.8); border: 5px solid #00ff00; text-align: center; padding: 15px; opacity: 0; animation: s2BoxAnim 12s linear forwards; z-index: 3; }
-        .next-score-box h2 { color: #00ff00; font-size: 50px; letter-spacing: 5px; margin-bottom: 5px; }
-        .next-score-box .runs { color: #fff; font-size: 70px; text-shadow: 0 0 10px #fff; }
+        .next-score-box { position: absolute; top: 230px; left: 50%; transform: translateX(-50%); width: 680px; max-width: 82%; background: rgba(0, 0, 0, 0.82); border: 5px solid #00ff00; text-align: center; padding: 16px 24px; opacity: 0; animation: s2BoxAnim 12s linear forwards; z-index: 3; overflow: hidden; }
+        .next-score-box h2 { color: #00ff00; font-size: 48px; letter-spacing: 5px; margin: 0 0 6px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .next-score-box .runs { color: #fff; font-size: 66px; text-shadow: 0 0 10px #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         
         .score-pattern { position: absolute; top: 600px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; z-index: 2; }
-        .pattern-title { position: absolute; top: 1400px; left: 50%; transform: translateX(-50%); color: white; font-size: 55px; letter-spacing: 15px; opacity: 0; animation: s2TitleAnim 12s linear forwards; z-index: 2; }
+        .pattern-title { position: absolute; top: 1400px; left: 50%; transform: translateX(-50%); color: white; font-size: 52px; letter-spacing: 12px; white-space: nowrap; opacity: 0; animation: s2TitleAnim 12s linear forwards; z-index: 2; }
         
         .score-item { display: flex; flex-direction: column; align-items: center; opacity: 0; }
         .arrow { color: #00ff00; font-size: 60px; font-family: Arial, sans-serif; }
-        .num { color: white; font-size: 65px; font-weight: bold; }
+        .num { color: white; font-size: 65px; font-weight: bold; white-space: nowrap; }
         
         .item1 { animation: s2Item1 12s linear forwards; } 
         .item2 { animation: s2Item2 12s linear forwards; } 
@@ -307,7 +465,7 @@ const myHtml = `
 
         @keyframes s2BoxAnim { 0%, 57% { transform: translateX(-50%) scale(0.5); opacity: 0; } 60% { transform: translateX(-50%) scale(1.05); opacity: 1; } 62%, 100% { transform: translateX(-50%) scale(1); opacity: 1; } }
         
-        @keyframes s2TitleAnim { 0%, 42% { opacity: 0; letter-spacing: 50px; } 48%, 100% { opacity: 1; letter-spacing: 15px; } }
+        @keyframes s2TitleAnim { 0%, 42% { opacity: 0; letter-spacing: 50px; } 48%, 100% { opacity: 1; letter-spacing: 12px; } }
 
         @keyframes flyInIcons {
             0% { transform: translateX(-350px) translateY(150px) rotate(-360deg) scale(0.1); opacity: 0; }
@@ -319,9 +477,9 @@ const myHtml = `
 <body>
     <div class="video-container">
         <div class="header-top">
-            <div class="flag" id="flag1" style="${flag1Style}">${sheetData.team1}</div>
+            ${flag1Html}
             <div class="vs-text">V/S</div>
-            <div class="flag" id="flag2" style="${flag2Style}">${sheetData.team2}</div>
+            ${flag2Html}
         </div>
         
         <div class="footer">
@@ -399,7 +557,6 @@ async function startRendering() {
     const page = await browser.newPage();
     await page.setContent(myHtml, { waitUntil: 'networkidle0', timeout: 90000 });
 
-    // Web Animations API se har frame par exact timeline seek karna
     await page.evaluate(() => {
         window.__seekToTime = (timeSec) => {
             const timeMs = timeSec * 1000;
