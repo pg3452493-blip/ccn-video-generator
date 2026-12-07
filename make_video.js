@@ -272,6 +272,11 @@ try {
     console.error('Error reading logo:', err);
 }
 
+function isExcludedFastMusic(fileName) {
+    const lower = (fileName || '').toLowerCase();
+    return /\b12\s*fast\b/.test(lower) || lower.includes('fast music') || lower.includes('fast_music') || lower.includes('fast-music');
+}
+
 function getRotatingSong() {
     const allowedExts = ['.mp3', '.wav', '.m4a', '.aac', '.ogg'];
     const searchDirs = [
@@ -289,9 +294,13 @@ function getRotatingSong() {
         const numberedSongs = fs.readdirSync(dir)
             .filter(f => {
                 const ext = path.extname(f).toLowerCase();
-                return allowedExts.includes(ext) && /^(0?[1-9]|1[0-6])\b/.test(f);
+                return allowedExts.includes(ext) && /^(0?[1-9]|1[0-6])\b/.test(f) && !isExcludedFastMusic(f);
             })
-            .sort()
+            .sort((a, b) => {
+                const numA = parseInt(a.match(/^(0?[1-9]|1[0-6])\b/)[1], 10);
+                const numB = parseInt(b.match(/^(0?[1-9]|1[0-6])\b/)[1], 10);
+                return numA - numB || a.localeCompare(b);
+            })
             .map(f => path.join(dir, f));
 
         if (numberedSongs.length > 0) {
@@ -300,7 +309,7 @@ function getRotatingSong() {
         }
 
         const fallbackSongs = fs.readdirSync(dir)
-            .filter(f => allowedExts.includes(path.extname(f).toLowerCase()))
+            .filter(f => allowedExts.includes(path.extname(f).toLowerCase()) && !isExcludedFastMusic(f))
             .sort()
             .map(f => path.join(dir, f));
 
